@@ -1,0 +1,48 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/interaction_indicator.tscn" id="prompt_ui"]
+[ext_resource type="Script" path="res://scripts/bandit_windmill.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/windmill/hillside.png" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/character_visual.tscn" id="actor"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/assassin/sprite_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/hidden_raccoon.tscn" id="pet"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_results.tscn" id="results"]
+[ext_resource type="PackedScene" path="res://scenes/item_handling_visual.tscn" id="handling"]
+[ext_resource type="Resource" path="res://data/items/bone_seal_handling.tres" id="profile"]
+[ext_resource type="Script" path="res://scripts/gaoler_vision.gd" id="vision"]
+[sub_resource type="StyleBoxFlat" id="caption"]
+bg_color = Color(0.16,0.19,0.17,0.92)
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+[node name="BanditWindmill" type="Node2D"]
+script = ExtResource("script")
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -5
+centered = false
+texture = ExtResource("art")
+region_enabled = false
+[node name="VisionCone" type="Node2D" parent="."]
+z_index = 0
+show_behind_parent = true
+script = ExtResource("vision")
+resting_color = Color(0.83,0.70,0.41,0.34)
+wary_color = Color(0.83,0.56,0.32,0.38)
+alarm_color = Color(0.73,0.37,0.32,0.43)
+tint_partial_sight = true
+[node name="Assassin" parent="." instance=ExtResource("actor")]
+sprite_frames = ExtResource("frames")
+[node name="Handling" parent="Assassin" instance=ExtResource("handling")]
+profile = ExtResource("profile")
+[node name="Raccoon" parent="." instance=ExtResource("pet")]
+position = Vector2(299,519)
+[node name="Cue" type="Label" parent="."]
+visible = false
+offset_left = 75.0
+offset_top = 40.0
+theme_override_styles/normal = SubResource("caption")
+theme_override_colors/font_color = Color(0.94,0.88,0.73,1)
+mouse_filter = 2
+[node name="Results" parent="." instance=ExtResource("results")]
+
+[node name="InteractionIndicator" parent="." instance=ExtResource("prompt_ui")]
+
+[connection signal="query" from="InteractionIndicator" to="." method="offer_interactions"]

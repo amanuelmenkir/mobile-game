@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_definition.gd" id="chapter"]
+[ext_resource type="Script" path="res://scripts/chapter_achievement.gd" id="achievement"]
+[ext_resource type="Texture2D" path="res://assets/ui/gaol_epilogue.jpg" id="vignette"]
+
+[sub_resource type="Resource" id="seal"]
+script = ExtResource("achievement")
+progression_id = &"seal"
+
+[sub_resource type="Resource" id="portrait"]
+script = ExtResource("achievement")
+progression_id = &"secret"
+
+[sub_resource type="Resource" id="raccoon"]
+script = ExtResource("achievement")
+progression_id = &"raccoon"
+
+[resource]
+script = ExtResource("chapter")
+id = &"hollow_gaol"
+title = "The Hollow Gaol"
+comic_path = "res://data/comics/hollow_gaol.tres"
+heading = "A Clever Escape!"
+epilogue = "The gaoler never heard the last footstep."
+vignette = ExtResource("vignette")
+scene_path = "res://scenes/level_01.tscn"
+achievements = Array[ExtResource("achievement")]([SubResource("seal"), SubResource("portrait"), SubResource("raccoon")])

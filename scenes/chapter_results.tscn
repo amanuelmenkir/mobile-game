@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_results.gd" id="1"]
+
+[node name="ChapterResults" type="Node2D"]
+visible = false
+z_index = 5
+script = ExtResource("1")

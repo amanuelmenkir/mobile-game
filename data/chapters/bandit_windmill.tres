@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_definition.gd" id="chapter"]
+[ext_resource type="Script" path="res://scripts/chapter_achievement.gd" id="achievement"]
+[ext_resource type="Texture2D" path="res://assets/windmill/hillside.png" id="vignette"]
+
+[sub_resource type="Resource" id="compass"]
+script = ExtResource("achievement")
+progression_id = &"compass"
+
+[sub_resource type="Resource" id="brooch"]
+script = ExtResource("achievement")
+progression_id = &"brooch"
+
+[sub_resource type="Resource" id="raccoon"]
+script = ExtResource("achievement")
+progression_id = &"raccoon"
+
+[resource]
+script = ExtResource("chapter")
+id = &"bandit_windmill"
+title = "The Bandit’s Windmill"
+chapter_order = 3
+requires_chapter = &"goblin_camp"
+comic_path = "res://data/comics/bandit_windmill.tres"
+heading = "Against the wind"
+epilogue = "The needle tugs toward the spire."
+vignette = ExtResource("vignette")
+scene_path = "res://scenes/bandit_windmill.tscn"
+achievements = Array[ExtResource("achievement")]([SubResource("compass"), SubResource("raccoon"), SubResource("brooch")])
+

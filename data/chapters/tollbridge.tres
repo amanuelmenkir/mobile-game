@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_definition.gd" id="chapter"]
+[ext_resource type="Script" path="res://scripts/chapter_achievement.gd" id="achievement"]
+[ext_resource type="Texture2D" path="res://assets/tollbridge/valley.png" id="vignette"]
+
+[sub_resource type="Resource" id="collection"]
+script = ExtResource("achievement")
+progression_id = &"collection"
+
+[sub_resource type="Resource" id="stash"]
+script = ExtResource("achievement")
+progression_id = &"stash"
+
+[sub_resource type="Resource" id="rescue"]
+script = ExtResource("achievement")
+progression_id = &"rescue"
+
+[resource]
+script = ExtResource("chapter")
+id = &"tollbridge"
+title = "The Troll’s Tollbridge"
+chapter_order = 1
+requires_chapter = &"hollow_gaol"
+comic_path = "res://data/comics/tollbridge.tres"
+heading = "A toll evaded"
+epilogue = "One torn map, tucked safely away."
+vignette = ExtResource("vignette")
+scene_path = "res://scenes/tollbridge.tscn"
+achievements = Array[ExtResource("achievement")]([SubResource("collection"), SubResource("rescue"), SubResource("stash")])
+

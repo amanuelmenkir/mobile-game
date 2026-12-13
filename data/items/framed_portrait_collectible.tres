@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/collectible_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"secret"
+display_name = "Faded prisoner's portrait"
+world_sprite = NodePath("WorldArt/Props/Secret")
+hit_area = Rect2(123, 399, 124, 160)
+interaction_position = Vector2(166, 521)
+category = 3
+insertion_scale = 0.34
+hand_offset = Vector2(-10, -1)
+dimensions = Vector2(44, 56)
+collected_message = "Only the empty hook remains."

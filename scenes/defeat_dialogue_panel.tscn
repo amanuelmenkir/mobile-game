@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/defeat_dialogue_panel.gd" id="1_panel"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/caught_parchment.svg" id="2_paper"]
+
+[sub_resource type="SystemFont" id="Book"]
+font_names = PackedStringArray("Georgia", "New York", "Times New Roman", "Noto Serif", "DejaVu Serif", "serif")
+
+[sub_resource type="SystemFont" id="Heading"]
+font_names = PackedStringArray("Georgia", "New York", "Times New Roman", "Noto Serif", "DejaVu Serif", "serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxTexture" id="Parchment"]
+texture = ExtResource("2_paper")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="RetryStyle"]
+bg_color = Color(0.30, 0.34, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.24, 0.26, 0.22, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="RetryFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.61, 0.46, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[node name="DefeatDialogue" type="Control"]
+visible = false
+z_index = 3
+mouse_filter = 2
+script = ExtResource("1_panel")
+
+[node name="Parchment" type="Panel" parent="."]
+offset_right = 640.0
+offset_bottom = 310.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Parchment")
+
+[node name="Heading" type="Label" parent="Parchment"]
+anchor_right = 1.0
+offset_left = 22.0
+offset_top = 21.0
+offset_right = -22.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.25, 0.21, 0.18, 1)
+theme_override_fonts/font = SubResource("Heading")
+theme_override_font_sizes/font_size = 43
+text = "You Were Caught"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Speaker" type="Label" parent="Parchment"]
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 81.0
+offset_right = -32.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0.34, 0.27, 0.20, 1)
+theme_override_fonts/font = SubResource("Heading")
+theme_override_font_sizes/font_size = 29
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Quote" type="Label" parent="Parchment"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 121.0
+offset_right = -38.0
+offset_bottom = -89.0
+theme_override_colors/font_color = Color(0.26, 0.22, 0.18, 1)
+theme_override_fonts/font = SubResource("Book")
+theme_override_font_sizes/font_size = 31
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="Retry" type="Button" parent="Parchment"]
+anchor_left = 0.25
+anchor_right = 0.75
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -18.0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("RetryStyle")
+theme_override_styles/hover = SubResource("RetryStyle")
+theme_override_styles/pressed = SubResource("RetryStyle")
+theme_override_styles/focus = SubResource("RetryFocus")
+theme_override_colors/font_color = Color(0.97, 0.91, 0.78, 1)
+theme_override_fonts/font = SubResource("Heading")
+theme_override_font_sizes/font_size = 29
+text = "Retry"

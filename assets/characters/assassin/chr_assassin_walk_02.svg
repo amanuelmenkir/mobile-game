@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="110" viewBox="-50 -104 100 110">
+<path d="M -3 -30 L 2 -25 L -2 -16" fill="none" stroke="#464f42" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -7 -18 L 1 -17 Q 8 -16 6 -12 L -7 -12 Z" fill="#2c3339"/>
+<path d="M 6 -30 L 3 -16 L 0 -4" fill="none" stroke="#50594b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -5 -6 L 3 -5 Q 10 -4 8 0 L -5 0 Z" fill="#393735"/>
+<path d="M 11 -57 L 10 -39 L 8 -29" fill="none" stroke="#484c49" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 7 -29 l 2 1" fill="none" stroke="#b7a184" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(2 0)">
+<path d="M -13 -60 Q -5 -67 11 -61 L 13 -36 L 15 -23 Q 4 -25 -17 -20 L -14 -40 Z" fill="#53634e" stroke="#37423f" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 4.38 -57.00 q 3.95 4 4.74 14 l 4.74 15 q -4.74 -2 -7.90 -3 l -1.58 -13 z" fill="#465647"/>
+<path d="M -9.05 -37.00 q 4.74 -5 10.27 -6 l -2.37 7 q -5.53 1 -9.48 5 z" fill="#64735b"/>
+<path d="M -11 -57 Q -5 -61 7 -59 L 4 -44 L -10 -34 Z" fill="#798268"/>
+<path d="M -15 -34 Q 0 -36 13 -39 L 13 -34 L -15 -29 Z" fill="#444940"/>
+<path d="M -2 -77 L 13 -76 L 19 -70 L 14 -63 L 5 -61 L -3 -67 Z" fill="#beaa8a"/>
+<path d="M -18 -70 L -15 -82 L -7 -92 L 9 -86 L 16 -77 L 9 -76 L 4 -69 L 0 -59 L -16 -61 Z" fill="#384b45" stroke="#343d41" stroke-width="0.85" stroke-linejoin="round"/>
+<path d="M -15 -74 L -11 -83 L -6 -88 L 5 -84 L -3 -79 L -7 -69 Z" fill="#647460"/>
+<path d="M 10 -74 L 14 -75 L 14 -72 L 11 -72 Z" fill="#e4d5af"/>
+</g>
+<path d="M -4 -57 L -5 -39 L -1 -29" fill="none" stroke="#7b846a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -2 -29 l 2 1" fill="none" stroke="#b7a184" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

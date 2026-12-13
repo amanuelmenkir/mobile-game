@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_definition.gd" id="chapter"]
+[ext_resource type="Script" path="res://scripts/chapter_achievement.gd" id="achievement"]
+[ext_resource type="Texture2D" path="res://assets/goblin_camp/clearing.png" id="vignette"]
+
+[sub_resource type="Resource" id="fragment"]
+script = ExtResource("achievement")
+progression_id = &"fragment"
+
+[sub_resource type="Resource" id="whistle"]
+script = ExtResource("achievement")
+progression_id = &"whistle"
+
+[sub_resource type="Resource" id="raccoon"]
+script = ExtResource("achievement")
+progression_id = &"raccoon"
+
+[resource]
+script = ExtResource("chapter")
+id = &"goblin_camp"
+title = "The Goblin Camp"
+chapter_order = 2
+requires_chapter = &"tollbridge"
+comic_path = "res://data/comics/goblin_camp.tres"
+heading = "A sweeter escape"
+epilogue = "Two scraps of map share a pocket."
+vignette = ExtResource("vignette")
+scene_path = "res://scenes/goblin_camp.tscn"
+achievements = Array[ExtResource("achievement")]([SubResource("fragment"), SubResource("raccoon"), SubResource("whistle")])
+

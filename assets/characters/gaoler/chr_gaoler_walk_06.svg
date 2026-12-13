@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="110" viewBox="-50 -104 100 110">
+<path d="M -3 -30 L 4 -16 L 0 -4" fill="none" stroke="#665847" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -5 -6 L 3 -5 Q 10 -4 8 0 L -5 0 Z" fill="#2c3339"/>
+<path d="M 6 -30 L 3 -25 L -2 -16" fill="none" stroke="#746552" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -7 -18 L 1 -17 Q 8 -16 6 -12 L -7 -12 Z" fill="#393735"/>
+<path d="M 11 -62 L 11 -44 L 11 -34" fill="none" stroke="#484c49" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 10 -34 l 2 1" fill="none" stroke="#b7a184" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(2 0)">
+<path d="M -19 -60 Q -5 -67 17 -61 L 19 -36 L 21 -23 Q 4 -25 -23 -20 L -20 -40 Z" fill="#806455" stroke="#37423f" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 5.64 -57.00 q 5.60 4 6.72 14 l 6.72 15 q -6.72 -2 -11.20 -3 l -2.24 -13 z" fill="#6b5149"/>
+<path d="M -13.40 -37.00 q 6.72 -5 14.56 -6 l -3.36 7 q -7.84 1 -13.44 5 z" fill="#947963"/>
+<path d="M -17 -57 Q -5 -61 7 -59 L 4 -44 L -16 -34 Z" fill="#a48a6e"/>
+<path d="M -21 -34 Q 0 -36 19 -39 L 19 -34 L -21 -29 Z" fill="#514741"/>
+<path d="M -8 -82 L 15 -83 L 20 -73 L 14 -65 L -3 -66 Z" fill="#c4ab89"/>
+<path d="M -19 -76 L -20 -89 L -5 -99 L 14 -96 L 22 -82 L 24 -78 L 10 -76 L 4 -70 L -16 -73 Z" fill="#46565e" stroke="#343d41" stroke-width="0.85" stroke-linejoin="round"/>
+<path d="M -17 -87 L -5 -96 L 10 -93 L 16 -85 L 1 -89 Z" fill="#718087"/>
+<path d="M 10 -74 L 14 -75 L 14 -72 L 11 -72 Z" fill="#e4d5af"/>
+</g>
+<path d="M -4 -62 L -6 -44 L -4 -34" fill="none" stroke="#a18a73" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -5 -34 l 2 1" fill="none" stroke="#b7a184" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -4 -37 l 18 26 l -4 5" fill="none" stroke="#514841" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 8 -20 l 8 0 l 2 12 l -8 1 Z" fill="#b79b64"/>
+</svg>

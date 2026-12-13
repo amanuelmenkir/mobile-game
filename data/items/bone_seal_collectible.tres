@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/collectible_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"seal"
+display_name = "Bone seal"
+world_sprite = NodePath("WorldArt/Props/Seal")
+hit_area = Rect2(660, 189, 156, 150)
+interaction_position = Vector2(719, 304)
+floor_id = 1
+gallery_side = 0
+dimensions = Vector2(29, 28)
+collected_message = "The niche is empty."

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="208" viewBox="0 0 112 208">
+<!-- Braced oak jib, with a pair of iron-bound wooden sheaves under the beam. -->
+<path fill="#4e4132" d="M12 204l1-188 13-1-3 188-6 2z"/>
+<path fill="#876d50" d="M14 201l2-180 6-2-4 181z"/>
+<path fill="#624d39" d="M20 59l-4-7L63 9l7 4z"/>
+<path fill="#9b7c57" d="M22 51L62 13l4 1-42 38z"/>
+<path fill="#574435" d="M3 11L107 7l-1 12L4 23z"/>
+<path fill="#987a56" d="M4 10l103-4-2 5L3 17z"/>
+<path fill="none" stroke="#b39871" opacity=".6" d="M7 14l34-2m23-2 22-1M17 79l-1 36m1 37-1 36"/>
+<g fill="#745b41" stroke="#443a31" stroke-width="2">
+<path d="M28 16l10-1 2 13q-4 12-13 2zM82 14l11-1 2 14q-3 13-13 4z"/>
+<circle cx="33" cy="28" r="6"/><circle cx="88" cy="28" r="6"/>
+</g>
+<path fill="none" stroke="#ac9470" stroke-width="2.4" d="M27 29q-1-8 6-8h55q7 0 6 8"/>
+<g fill="#c1aa7d"><circle cx="33" cy="28" r="1.8"/><circle cx="88" cy="28" r="1.8"/></g>
+<path fill="#514943" d="M11 183l12-2v5l-12 2zM11 193l12-2v4l-12 2z"/>
+</svg>

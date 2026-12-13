@@ -1,0 +1,128 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/item_handling_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tracks = {
+"seal_reach": [
+{"hand": Vector2(-5, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-2, -38), "off_hand": Vector2(6, -35), "opening": Vector2(-11.85, -33.58), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -2, "pouch": true},
+{"hand": Vector2(11, -31), "off_hand": Vector2(-2, -32), "opening": Vector2(-9.61, -26.97), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -5, "pouch": true},
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true},
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true}
+],
+"seal_open": [
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true},
+{"hand": Vector2(25, -24), "off_hand": Vector2(-4, -39), "opening": Vector2(-10.69, -27.17), "insertion": 0.0, "support_item": false, "flap": -8, "turn": -6, "sway": -4, "pouch": true},
+{"hand": Vector2(21, -29), "off_hand": Vector2(-9, -43), "opening": Vector2(-11.77, -29.38), "insertion": 0.0, "support_item": false, "flap": -42, "turn": -12, "sway": -3, "pouch": true},
+{"hand": Vector2(14, -33), "off_hand": Vector2(-12, -47), "opening": Vector2(-12.93, -31.79), "insertion": 0.15, "support_item": false, "flap": -82, "turn": -15, "sway": -1, "pouch": true},
+{"hand": Vector2(8, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.36, "support_item": false, "flap": -100, "turn": -12, "sway": 0, "pouch": true},
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -8, "sway": 0, "pouch": true}
+],
+"seal_stow": [
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -8, "sway": 0, "pouch": true},
+{"hand": Vector2(-1, -39), "off_hand": Vector2(-13, -48), "opening": Vector2(-12.93, -32.79), "insertion": 0.7, "support_item": false, "flap": -100, "turn": -5, "sway": -1, "pouch": true},
+{"hand": Vector2(-4, -37), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.86, "support_item": false, "flap": -100, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -31), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.96, "support_item": false, "flap": -100, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -24), "off_hand": Vector2(-13, -46), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -100, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0, "sway": -1, "pouch": true}
+],
+"seal_close": [
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-3, -28), "off_hand": Vector2(-11, -43), "opening": Vector2(-12.93, -33.79), "insertion": 1.0, "support_item": false, "flap": -75, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(0, -34), "off_hand": Vector2(-9, -37), "opening": Vector2(-12.0, -35.0), "insertion": 1.0, "support_item": false, "flap": -44, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-4, -32), "off_hand": Vector2(-8, -33), "opening": Vector2(-12.0, -37.0), "insertion": 1.0, "support_item": false, "flap": -7, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-6, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 1.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true}
+],
+"medium_reach": [
+{"hand": Vector2(-5, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-2, -38), "off_hand": Vector2(6, -35), "opening": Vector2(-11.85, -33.58), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -2, "pouch": true},
+{"hand": Vector2(11, -31), "off_hand": Vector2(-2, -32), "opening": Vector2(-9.61, -26.97), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -5, "pouch": true},
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true},
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true}
+],
+"medium_open": [
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(3, -28), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0.0, "sway": -6, "pouch": true},
+{"hand": Vector2(25, -27), "off_hand": Vector2(-2, -36), "opening": Vector2(-10.69, -27.17), "insertion": 0.0, "support_item": false, "flap": -8, "turn": -1.5, "sway": -4, "pouch": true},
+{"hand": Vector2(21, -32), "off_hand": Vector2(-7, -40), "opening": Vector2(-11.77, -29.38), "insertion": 0.0, "support_item": false, "flap": -42, "turn": -3.0, "sway": -3, "pouch": true},
+{"hand": Vector2(14, -36), "off_hand": Vector2(-12, -47), "opening": Vector2(-12.93, -31.79), "insertion": 0.15, "support_item": false, "flap": -82, "turn": -3.75, "sway": -1, "pouch": true},
+{"hand": Vector2(8, -40), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.36, "support_item": false, "flap": -100, "turn": -3.0, "sway": 0, "pouch": true},
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -2.0, "sway": 0, "pouch": true}
+],
+"medium_stow": [
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -2.0, "sway": 0, "pouch": true},
+{"hand": Vector2(-1, -39), "off_hand": Vector2(-13, -48), "opening": Vector2(-12.93, -32.79), "insertion": 0.7, "support_item": false, "flap": -100, "turn": -1.25, "sway": -1, "pouch": true},
+{"hand": Vector2(-4, -37), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.86, "support_item": false, "flap": -100, "turn": 0.0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -31), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.96, "support_item": false, "flap": -100, "turn": 0.0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -24), "off_hand": Vector2(-13, -46), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -100, "turn": 0.0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0.0, "sway": -1, "pouch": true}
+],
+"medium_close": [
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-3, -28), "off_hand": Vector2(-11, -43), "opening": Vector2(-12.93, -33.79), "insertion": 1.0, "support_item": false, "flap": -75, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(0, -34), "off_hand": Vector2(-9, -37), "opening": Vector2(-12.0, -35.0), "insertion": 1.0, "support_item": false, "flap": -44, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-4, -32), "off_hand": Vector2(-8, -33), "opening": Vector2(-12.0, -37.0), "insertion": 1.0, "support_item": false, "flap": -7, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-6, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 1.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true}
+],
+"flat_reach": [
+{"hand": Vector2(-5, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-2, -38), "off_hand": Vector2(6, -35), "opening": Vector2(-11.85, -33.58), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -2, "pouch": true},
+{"hand": Vector2(11, -31), "off_hand": Vector2(-2, -32), "opening": Vector2(-9.61, -26.97), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -5, "pouch": true},
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true},
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true}
+],
+"flat_open": [
+{"hand": Vector2(27.5, -21), "off_hand": Vector2(1, -31), "opening": Vector2(-9.52, -24.77), "insertion": 0.0, "support_item": false, "flap": 0, "turn": 0, "sway": -6, "pouch": true},
+{"hand": Vector2(25, -24), "off_hand": Vector2(-4, -39), "opening": Vector2(-10.69, -27.17), "insertion": 0.0, "support_item": false, "flap": -8, "turn": -6, "sway": -4, "pouch": true},
+{"hand": Vector2(21, -29), "off_hand": Vector2(-9, -43), "opening": Vector2(-11.77, -29.38), "insertion": 0.0, "support_item": false, "flap": -42, "turn": -12, "sway": -3, "pouch": true},
+{"hand": Vector2(14, -33), "off_hand": Vector2(-12, -47), "opening": Vector2(-12.93, -31.79), "insertion": 0.15, "support_item": false, "flap": -82, "turn": -48, "sway": -1, "pouch": true},
+{"hand": Vector2(8, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.36, "support_item": false, "flap": -100, "turn": -48, "sway": 0, "pouch": true},
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -48, "sway": 0, "pouch": true}
+],
+"flat_stow": [
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -68, "sway": 0, "pouch": true},
+{"hand": Vector2(-1, -39), "off_hand": Vector2(-13, -48), "opening": Vector2(-12.93, -32.79), "insertion": 0.7, "support_item": false, "flap": -100, "turn": -68, "sway": -1, "pouch": true},
+{"hand": Vector2(-4, -37), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.86, "support_item": false, "flap": -100, "turn": -68, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -31), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.96, "support_item": false, "flap": -100, "turn": -68, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -24), "off_hand": Vector2(-13, -46), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -100, "turn": -68, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": -68, "sway": -1, "pouch": true}
+],
+"flat_close": [
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-3, -28), "off_hand": Vector2(-11, -43), "opening": Vector2(-12.93, -33.79), "insertion": 1.0, "support_item": false, "flap": -75, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(0, -34), "off_hand": Vector2(-9, -37), "opening": Vector2(-12.0, -35.0), "insertion": 1.0, "support_item": false, "flap": -44, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-4, -32), "off_hand": Vector2(-8, -33), "opening": Vector2(-12.0, -37.0), "insertion": 1.0, "support_item": false, "flap": -7, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-6, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 1.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true}
+],
+"artwork_reach": [
+{"hand": Vector2(-5, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 0.0, "support_item": true, "flap": 0, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(5, -40), "off_hand": Vector2(3, -41), "opening": Vector2(-10.85, -36.58), "insertion": 0.0, "support_item": true, "flap": 0, "turn": 0, "sway": -2, "pouch": true},
+{"hand": Vector2(19, -42), "off_hand": Vector2(5, -47), "opening": Vector2(-9.77, -34.38), "insertion": 0.0, "support_item": true, "flap": 0, "turn": 0, "sway": -3, "pouch": true},
+{"hand": Vector2(34, -40), "off_hand": Vector2(7, -46), "opening": Vector2(-8.69, -33.17), "insertion": 0.0, "support_item": true, "flap": 0, "turn": 0, "sway": -4, "pouch": true},
+{"hand": Vector2(34, -40), "off_hand": Vector2(7, -46), "opening": Vector2(-8.69, -33.17), "insertion": 0.0, "support_item": true, "flap": 0, "turn": 0, "sway": -4, "pouch": true}
+],
+"artwork_open": [
+{"hand": Vector2(32, -44), "off_hand": Vector2(5, -49), "opening": Vector2(-9.77, -34.38), "insertion": 0.0, "support_item": true, "flap": 0, "turn": 2, "sway": -3, "pouch": true},
+{"hand": Vector2(24, -44), "off_hand": Vector2(-4, -42), "opening": Vector2(-10.85, -34.58), "insertion": 0.0, "support_item": false, "flap": -20, "turn": -5, "sway": -2, "pouch": true},
+{"hand": Vector2(16, -42), "off_hand": Vector2(-9, -46), "opening": Vector2(-11.93, -33.79), "insertion": 0.0, "support_item": false, "flap": -56, "turn": -10, "sway": -1, "pouch": true},
+{"hand": Vector2(10, -40), "off_hand": Vector2(-12, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.15, "support_item": false, "flap": -86, "turn": -12, "sway": 0, "pouch": true},
+{"hand": Vector2(6, -38), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.36, "support_item": false, "flap": -100, "turn": -10, "sway": 0, "pouch": true},
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -8, "sway": 0, "pouch": true}
+],
+"artwork_stow": [
+{"hand": Vector2(3, -37), "off_hand": Vector2(-13, -48), "opening": Vector2(-13.0, -33.0), "insertion": 0.54, "support_item": false, "flap": -100, "turn": -8, "sway": 0, "pouch": true},
+{"hand": Vector2(-1, -39), "off_hand": Vector2(-13, -48), "opening": Vector2(-12.93, -32.79), "insertion": 0.7, "support_item": false, "flap": -100, "turn": -5, "sway": -1, "pouch": true},
+{"hand": Vector2(-4, -37), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.86, "support_item": false, "flap": -100, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -31), "off_hand": Vector2(-13, -47), "opening": Vector2(-12.93, -32.79), "insertion": 0.96, "support_item": false, "flap": -100, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -24), "off_hand": Vector2(-13, -46), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -100, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0, "sway": -1, "pouch": true}
+],
+"artwork_close": [
+{"hand": Vector2(-5, -20), "off_hand": Vector2(-13, -45), "opening": Vector2(-12.93, -32.79), "insertion": 1.0, "support_item": false, "flap": -96, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(-3, -28), "off_hand": Vector2(-11, -43), "opening": Vector2(-12.93, -33.79), "insertion": 1.0, "support_item": false, "flap": -75, "turn": 0, "sway": -1, "pouch": true},
+{"hand": Vector2(0, -34), "off_hand": Vector2(-9, -37), "opening": Vector2(-12.0, -35.0), "insertion": 1.0, "support_item": false, "flap": -44, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-4, -32), "off_hand": Vector2(-8, -33), "opening": Vector2(-12.0, -37.0), "insertion": 1.0, "support_item": false, "flap": -7, "turn": 0, "sway": 0, "pouch": true},
+{"hand": Vector2(-6, -34), "off_hand": Vector2(9, -32), "opening": Vector2(-12.0, -38.0), "insertion": 1.0, "support_item": false, "flap": 0, "turn": 0, "sway": 0, "pouch": true}
+]
+}

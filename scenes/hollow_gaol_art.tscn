@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hollow_gaol_art.gd" id="art"]
+[ext_resource type="Script" path="res://scripts/gaol_ambience.gd" id="ambience"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/bg_masonry.png" id="bg_masonry"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/arch_recesses.png" id="arch_recesses"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/floor_stone.png" id="floor_stone"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/upper_walkway.png" id="upper_walkway"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/ledge.png" id="ledge"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/ladder.png" id="ladder"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/drop_chain.png" id="drop_chain"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/dressing.png" id="dressing"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/bell_rig.png" id="bell_rig"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/hide_recess.png" id="hide_recess"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/hide_open.png" id="hide_open"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/seal_niche.png" id="seal_niche"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/seal.png" id="seal"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/winch.png" id="winch"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/gate_arch.png" id="gate_arch"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/gate_bars.png" id="gate_bars"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/secret.png" id="secret"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/hide_closed.png" id="hide_closed"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/bell.png" id="bell"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/winch_lever.png" id="winch_lever"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/flame_0.png" id="flame_0"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/cloth.png" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/rat.png" id="rat"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/foreground.png" id="foreground"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/foreground_chains.png" id="foreground_chains"]
+
+[node name="WorldArt" type="Node2D"]
+z_index = -10
+script = ExtResource("art")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Masonry" type="Sprite2D" parent="Background"]
+position = Vector2(0, 0)
+texture = ExtResource("bg_masonry")
+centered = false
+
+[node name="Architecture" type="Node2D" parent="."]
+
+[node name="Recesses" type="Sprite2D" parent="Architecture"]
+position = Vector2(0, 0)
+texture = ExtResource("arch_recesses")
+centered = false
+
+[node name="Traversal" type="Node2D" parent="."]
+
+[node name="LowerFloor" type="Sprite2D" parent="Traversal"]
+position = Vector2(0, 516)
+texture = ExtResource("floor_stone")
+centered = false
+
+[node name="UpperWalkway" type="Sprite2D" parent="Traversal"]
+position = Vector2(516, 267)
+texture = ExtResource("upper_walkway")
+centered = false
+
+[node name="BrokenLedge" type="Sprite2D" parent="Traversal"]
+position = Vector2(827, 302)
+texture = ExtResource("ledge")
+centered = false
+
+[node name="Ladder" type="Sprite2D" parent="Traversal"]
+position = Vector2(535, 304)
+texture = ExtResource("ladder")
+centered = false
+
+[node name="DescentChain" type="Sprite2D" parent="Traversal"]
+position = Vector2(1002, 306)
+texture = ExtResource("drop_chain")
+centered = false
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Dressing" type="Sprite2D" parent="Props"]
+position = Vector2(0, 0)
+texture = ExtResource("dressing")
+centered = false
+
+[node name="BellRig" type="Sprite2D" parent="Props"]
+position = Vector2(288, 341)
+texture = ExtResource("bell_rig")
+centered = false
+
+[node name="HideRecess" type="Sprite2D" parent="Props"]
+position = Vector2(439, 428)
+texture = ExtResource("hide_recess")
+centered = false
+
+[node name="HideOpen" type="Sprite2D" parent="Props"]
+position = Vector2(446, 436)
+texture = ExtResource("hide_open")
+centered = false
+
+[node name="SealNiche" type="Sprite2D" parent="Props"]
+position = Vector2(711, 255)
+texture = ExtResource("seal_niche")
+centered = false
+
+[node name="Seal" type="Sprite2D" parent="Props"]
+position = Vector2(724, 268)
+texture = ExtResource("seal")
+centered = false
+
+[node name="Winch" type="Sprite2D" parent="Props"]
+position = Vector2(937, 241)
+texture = ExtResource("winch")
+centered = false
+
+[node name="GateArch" type="Sprite2D" parent="Props"]
+position = Vector2(1038, 389)
+texture = ExtResource("gate_arch")
+centered = false
+
+[node name="GateBars" type="Sprite2D" parent="Props"]
+position = Vector2(1045, 402)
+texture = ExtResource("gate_bars")
+centered = false
+
+[node name="PortraitHook" type="Line2D" parent="Props"]
+position = Vector2(190, 457)
+points = PackedVector2Array(-1, -3, 1, -2, 1, 2, 3, 1)
+width = 2.5
+default_color = Color(0.32, 0.25, 0.18, 1)
+joint_mode = 1
+
+[node name="Secret" type="Sprite2D" parent="Props"]
+position = Vector2(168, 452)
+texture = ExtResource("secret")
+centered = false
+
+[node name="HideClosed" type="Sprite2D" parent="Props"]
+position = Vector2(446, 436)
+texture = ExtResource("hide_closed")
+centered = false
+visible = false
+
+[node name="Bell" type="Sprite2D" parent="Props"]
+position = Vector2(319, 448)
+texture = ExtResource("bell")
+centered = false
+offset = Vector2(-26, -10)
+
+[node name="WinchDrive" type="Node2D" parent="Props"]
+position = Vector2(968, 266)
+
+[node name="WinchLever" type="Sprite2D" parent="Props"]
+position = Vector2(968, 266)
+texture = ExtResource("winch_lever")
+centered = false
+offset = Vector2(-7, -26)
+
+[node name="GateRaised" type="Sprite2D" parent="Props"]
+position = Vector2(1045, 396)
+texture = ExtResource("gate_bars")
+centered = false
+visible = false
+region_enabled = true
+region_rect = Rect2(0, 92, 85, 27)
+
+[node name="Atmosphere" type="Node2D" parent="."]
+script = ExtResource("ambience")
+
+[node name="Candles" type="Node2D" parent="Atmosphere"]
+
+[node name="Flame1" type="Sprite2D" parent="Atmosphere/Candles"]
+position = Vector2(298, 303)
+texture = ExtResource("flame_0")
+centered = false
+
+[node name="Flame2" type="Sprite2D" parent="Atmosphere/Candles"]
+position = Vector2(670, 171)
+texture = ExtResource("flame_0")
+centered = false
+
+[node name="Flame3" type="Sprite2D" parent="Atmosphere/Candles"]
+position = Vector2(917, 393)
+texture = ExtResource("flame_0")
+centered = false
+
+[node name="Cloth" type="Sprite2D" parent="Atmosphere"]
+position = Vector2(624, 307)
+texture = ExtResource("cloth")
+centered = false
+offset = Vector2(-24, -2)
+
+[node name="Rat" type="Sprite2D" parent="Atmosphere"]
+position = Vector2(610, 506)
+texture = ExtResource("rat")
+centered = false
+visible = false
+
+[node name="Flecks" type="Node2D" parent="Atmosphere"]
+
+[node name="Foreground" type="Node2D" parent="."]
+z_as_relative = false
+z_index = 1
+
+[node name="Framing" type="Sprite2D" parent="Foreground"]
+position = Vector2(0, 0)
+texture = ExtResource("foreground")
+centered = false
+
+[node name="Chains" type="Sprite2D" parent="Foreground"]
+position = Vector2(14, 74)
+texture = ExtResource("foreground_chains")
+centered = false
+offset = Vector2(-6, -1)
+

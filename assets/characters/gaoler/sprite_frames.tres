@@ -1,0 +1,538 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_contact_anticipation.svg" id="contact_anticipation"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_idle_00.svg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_idle_01.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_idle_02.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_alert_00.svg" id="alert_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_alert_01.svg" id="alert_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_alert_02.svg" id="alert_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_alert_03.svg" id="alert_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_attack_00.svg" id="attack_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_attack_01.svg" id="attack_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_attack_02.svg" id="attack_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_attack_03.svg" id="attack_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_attack_04.svg" id="attack_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_capture_00.svg" id="capture_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_capture_01.svg" id="capture_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_search_00.svg" id="search_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_search_01.svg" id="search_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_search_02.svg" id="search_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_interaction_inspect_bell_00.svg" id="env_inspect_bell_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_interaction_inspect_bell_01.svg" id="env_inspect_bell_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_interaction_inspect_bell_02.svg" id="env_inspect_bell_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_interaction_inspect_bell_03.svg" id="env_inspect_bell_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/chr_gaoler_interaction_inspect_bell_04.svg" id="env_inspect_bell_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/gaoler/motion_v2.svg" id="motion_atlas"]
+
+[sub_resource type="AtlasTexture" id="motion_0"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(0, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_1"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(100, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_2"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(200, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_3"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(300, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_4"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(400, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_5"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(500, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_6"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(600, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_7"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(700, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_8"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(800, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_9"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(900, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_10"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1000, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_11"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1100, 0, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_12"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(0, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_13"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(100, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_14"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(200, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_15"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(300, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_16"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(400, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_17"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(500, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_18"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(600, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_19"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(700, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_20"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(800, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_21"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(900, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_22"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1000, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_23"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1100, 110, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_24"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(0, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_25"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(100, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_26"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(200, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_27"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(300, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_28"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(400, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_29"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(500, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_30"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(600, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_31"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(700, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_32"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(800, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_33"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(900, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_34"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1000, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_35"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1100, 220, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_36"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(0, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_37"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(100, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_38"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(200, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_39"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(300, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_40"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(400, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_41"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(500, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_42"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(600, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_43"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(700, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_44"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(800, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_45"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(900, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_46"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1000, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_47"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1100, 330, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_48"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(0, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_49"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(100, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_50"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(200, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_51"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(300, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_52"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(400, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_53"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(500, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_54"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(600, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_55"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(700, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_56"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(800, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_57"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(900, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_58"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1000, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_59"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1100, 440, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_60"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(0, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_61"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(100, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_62"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(200, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_63"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(300, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_64"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(400, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_65"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(500, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_66"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(600, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_67"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(700, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_68"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(800, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_69"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(900, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_70"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1000, 550, 100, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="motion_71"]
+atlas = ExtResource("motion_atlas")
+region = Rect2(1100, 550, 100, 110)
+filter_clip = true
+
+[resource]
+animations = [
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("1")},
+{"duration": 1.0, "texture": ExtResource("2")},
+{"duration": 1.0, "texture": ExtResource("3")}
+], "loop": true, "name": &"idle", "speed": 2.0},
+{"frames": [
+{"duration": 0.85, "texture": SubResource("motion_0")},
+{"duration": 0.93, "texture": SubResource("motion_1")},
+{"duration": 1.12, "texture": SubResource("motion_2")},
+{"duration": 1.12, "texture": SubResource("motion_3")},
+{"duration": 1.05, "texture": SubResource("motion_4")},
+{"duration": 0.93, "texture": SubResource("motion_5")},
+{"duration": 0.85, "texture": SubResource("motion_6")},
+{"duration": 0.93, "texture": SubResource("motion_7")},
+{"duration": 1.12, "texture": SubResource("motion_8")},
+{"duration": 1.12, "texture": SubResource("motion_9")},
+{"duration": 1.05, "texture": SubResource("motion_10")},
+{"duration": 0.93, "texture": SubResource("motion_11")}
+], "loop": true, "name": &"walk", "speed": 12.0},
+{"frames": [
+{"duration": 0.9, "texture": ExtResource("alert_0")},
+{"duration": 1.1, "texture": ExtResource("alert_1")},
+{"duration": 1.06, "texture": ExtResource("alert_2")},
+{"duration": 0.94, "texture": ExtResource("alert_3")}
+], "loop": false, "name": &"alert", "speed": 8.0},
+{"frames": [
+{"duration": 0.96, "texture": SubResource("motion_36")},
+{"duration": 0.92, "texture": SubResource("motion_37")},
+{"duration": 1.12, "texture": SubResource("motion_38")},
+{"duration": 1.07, "texture": SubResource("motion_39")},
+{"duration": 1.02, "texture": SubResource("motion_40")},
+{"duration": 0.91, "texture": SubResource("motion_41")},
+{"duration": 0.96, "texture": SubResource("motion_42")},
+{"duration": 0.92, "texture": SubResource("motion_43")},
+{"duration": 1.12, "texture": SubResource("motion_44")},
+{"duration": 1.07, "texture": SubResource("motion_45")},
+{"duration": 1.02, "texture": SubResource("motion_46")},
+{"duration": 0.91, "texture": SubResource("motion_47")}
+], "loop": true, "name": &"chase", "speed": 16.0},
+{"frames": [
+{"duration": 1.15, "texture": ExtResource("attack_0")},
+{"duration": 0.85, "texture": ExtResource("attack_1")},
+{"duration": 0.8, "texture": ExtResource("attack_2")},
+{"duration": 1.12, "texture": ExtResource("attack_3")},
+{"duration": 1.08, "texture": ExtResource("attack_4")}
+], "loop": false, "name": &"attack", "speed": 10.0},
+{"frames": [
+{"duration": 0.38, "texture": ExtResource("contact_anticipation")},
+{"duration": 1.0, "texture": ExtResource("capture_0")},
+{"duration": 1.0, "texture": ExtResource("capture_1")}
+], "loop": true, "name": &"capture", "speed": 5.0},
+{"frames": [
+{"duration": 0.85, "texture": SubResource("motion_0")},
+{"duration": 0.93, "texture": SubResource("motion_1")},
+{"duration": 1.12, "texture": SubResource("motion_2")},
+{"duration": 1.12, "texture": SubResource("motion_3")},
+{"duration": 1.05, "texture": SubResource("motion_4")},
+{"duration": 0.93, "texture": SubResource("motion_5")},
+{"duration": 0.85, "texture": SubResource("motion_6")},
+{"duration": 0.93, "texture": SubResource("motion_7")},
+{"duration": 1.12, "texture": SubResource("motion_8")},
+{"duration": 1.12, "texture": SubResource("motion_9")},
+{"duration": 1.05, "texture": SubResource("motion_10")},
+{"duration": 0.93, "texture": SubResource("motion_11")}
+], "loop": true, "name": &"return_to_patrol", "speed": 12.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("search_2")},
+{"duration": 1.0, "texture": ExtResource("search_0")},
+{"duration": 1.0, "texture": ExtResource("search_1")}
+], "loop": false, "name": &"listen", "speed": 12.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("search_1")},
+{"duration": 1.0, "texture": ExtResource("search_0")},
+{"duration": 1.0, "texture": ExtResource("search_2")},
+{"duration": 1.0, "texture": ExtResource("search_0")}
+], "loop": true, "name": &"search", "speed": 5.0},
+{"frames": [
+{"duration": 0.96, "texture": SubResource("motion_36")},
+{"duration": 0.92, "texture": SubResource("motion_37")},
+{"duration": 1.12, "texture": SubResource("motion_38")},
+{"duration": 1.07, "texture": SubResource("motion_39")},
+{"duration": 1.02, "texture": SubResource("motion_40")},
+{"duration": 0.91, "texture": SubResource("motion_41")},
+{"duration": 0.96, "texture": SubResource("motion_42")},
+{"duration": 0.92, "texture": SubResource("motion_43")},
+{"duration": 1.12, "texture": SubResource("motion_44")},
+{"duration": 1.07, "texture": SubResource("motion_45")},
+{"duration": 1.02, "texture": SubResource("motion_46")},
+{"duration": 0.91, "texture": SubResource("motion_47")}
+], "loop": true, "name": &"investigate", "speed": 16.0},
+{"frames": [
+{"duration": 0.9, "texture": ExtResource("env_inspect_bell_0")},
+{"duration": 1.1, "texture": ExtResource("env_inspect_bell_1")},
+{"duration": 1.42, "texture": ExtResource("env_inspect_bell_2")},
+{"duration": 1.0, "texture": ExtResource("env_inspect_bell_3")},
+{"duration": 0.58, "texture": ExtResource("env_inspect_bell_4")}
+], "loop": false, "name": &"inspect_bell", "speed": 9.0},
+{"frames": [
+{"duration": 1.0, "texture": SubResource("motion_12")},
+{"duration": 1.0, "texture": SubResource("motion_13")},
+{"duration": 1.0, "texture": SubResource("motion_14")},
+{"duration": 1.0, "texture": SubResource("motion_15")},
+{"duration": 1.0, "texture": SubResource("motion_16")},
+{"duration": 1.0, "texture": SubResource("motion_17")},
+{"duration": 1.0, "texture": SubResource("motion_18")},
+{"duration": 1.0, "texture": SubResource("motion_19")},
+{"duration": 1.0, "texture": SubResource("motion_20")},
+{"duration": 1.0, "texture": SubResource("motion_21")},
+{"duration": 1.0, "texture": SubResource("motion_22")},
+{"duration": 1.0, "texture": SubResource("motion_23")},
+{"duration": 1.0, "texture": SubResource("motion_24")},
+{"duration": 1.0, "texture": SubResource("motion_25")},
+{"duration": 1.0, "texture": SubResource("motion_26")},
+{"duration": 1.0, "texture": SubResource("motion_27")},
+{"duration": 1.0, "texture": SubResource("motion_28")},
+{"duration": 1.0, "texture": SubResource("motion_29")},
+{"duration": 1.0, "texture": SubResource("motion_30")},
+{"duration": 1.0, "texture": SubResource("motion_31")},
+{"duration": 1.0, "texture": SubResource("motion_32")},
+{"duration": 1.0, "texture": SubResource("motion_33")},
+{"duration": 1.0, "texture": SubResource("motion_34")},
+{"duration": 1.0, "texture": SubResource("motion_35")}
+], "loop": false, "name": &"settle", "speed": 12.0},
+{"frames": [
+{"duration": 1.0, "texture": SubResource("motion_48")},
+{"duration": 1.0, "texture": SubResource("motion_49")},
+{"duration": 1.0, "texture": SubResource("motion_50")},
+{"duration": 1.0, "texture": SubResource("motion_51")},
+{"duration": 1.0, "texture": SubResource("motion_52")},
+{"duration": 1.0, "texture": SubResource("motion_53")},
+{"duration": 1.0, "texture": SubResource("motion_54")},
+{"duration": 1.0, "texture": SubResource("motion_55")},
+{"duration": 1.0, "texture": SubResource("motion_56")},
+{"duration": 1.0, "texture": SubResource("motion_57")},
+{"duration": 1.0, "texture": SubResource("motion_58")},
+{"duration": 1.0, "texture": SubResource("motion_59")},
+{"duration": 1.0, "texture": SubResource("motion_60")},
+{"duration": 1.0, "texture": SubResource("motion_61")},
+{"duration": 1.0, "texture": SubResource("motion_62")},
+{"duration": 1.0, "texture": SubResource("motion_63")},
+{"duration": 1.0, "texture": SubResource("motion_64")},
+{"duration": 1.0, "texture": SubResource("motion_65")},
+{"duration": 1.0, "texture": SubResource("motion_66")},
+{"duration": 1.0, "texture": SubResource("motion_67")},
+{"duration": 1.0, "texture": SubResource("motion_68")},
+{"duration": 1.0, "texture": SubResource("motion_69")},
+{"duration": 1.0, "texture": SubResource("motion_70")},
+{"duration": 1.0, "texture": SubResource("motion_71")}
+], "loop": false, "name": &"settle_run", "speed": 12.0}
+]

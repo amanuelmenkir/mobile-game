@@ -1,0 +1,9 @@
+# Environmental interaction animation v1
+
+The Hollow Gaol builds its interaction recipes in `scripts/hollow_gaol_interactions.gd`. Each recipe uses the same controller. Its approach anchor and facing apply before the pose sequence. Each beat identifies a SpriteFrames clip and may carry a contact cel, world-art cue, travel endpoint, cycle distance, or arrival floor. Cels and per-cel holds define the timeline. Crossing a contact frame emits the gameplay event once, including when a slow frame skips over the exact cel.
+
+The assassin's root follows the original navigation coordinates. Ladder travel samples twelve cels over 46 logical pixels per cycle (two 23-pixel rungs), and descent samples the cycle in reverse. Entry, mount, top-out, and exit use independent clips. The ledge interpolates to a hand-height traverse and back to the far gallery; the floor changes at touchdown. The gaoler uses the same controller to inspect the bell in place, and alert/capture takes precedence.
+
+The bell, curtain, seal, winch, portcullis, and chain have their own presentation cues. The level applies puzzle or concealment state at contact, while the artwork finishes its follow-through. A retarget before contact can cancel. Ground taps during committed recovery buffer the latest eligible move. Traversal stays locked until touchdown. Reset clears animation, navigation, and prop motion.
+
+Walking, ladder and chain travel, ledge traversal, hiding and emerging, bell strike, pickup, winch, gate push, and guard inspection have complete sequences. The original SVG interaction cels are prototype artwork in the existing palette and retain the shared 100×110 pivot. Guard alert, chase, capture, and defeat retain their current frames and timing. To verify gameplay, run `res://tests/interaction_animation_playthrough.gd` and the existing playthroughs with Godot 4.7.2.

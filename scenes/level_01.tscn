@@ -1,0 +1,234 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction_prompt.gd" id="prompt_spec"]
+[ext_resource type="PackedScene" path="res://scenes/interaction_indicator.tscn" id="prompt_ui"]
+[ext_resource type="Script" path="res://scripts/dungeon_level.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/character_visual.tscn" id="2_visual"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/assassin/sprite_frames.tres" id="3_assassin"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/gaoler/sprite_frames.tres" id="4_gaoler"]
+
+[ext_resource type="PackedScene" path="res://scenes/hollow_gaol_art.tscn" id="5_art"]
+
+[ext_resource type="PackedScene" path="res://scenes/defeat_dialogue_panel.tscn" id="6_dialogue_panel"]
+[ext_resource type="Resource" path="res://data/enemies/gaoler_dialogue.tres" id="7_gaoler_dialogue"]
+
+[ext_resource type="Script" path="res://scripts/gaoler_vision.gd" id="8_vision"]
+
+[ext_resource type="PackedScene" path="res://scenes/item_handling_visual.tscn" id="9_item_handling"]
+[ext_resource type="Resource" path="res://data/items/bone_seal_handling.tres" id="10_seal_handling"]
+
+[ext_resource type="Script" path="res://scripts/collectible_inventory.gd" id="11_collectibles"]
+[ext_resource type="Script" path="res://scripts/collectible_definition.gd" id="12_item"]
+[ext_resource type="Resource" path="res://data/items/bone_seal_collectible.tres" id="13_seal"]
+[ext_resource type="Resource" path="res://data/items/framed_portrait_collectible.tres" id="14_portrait"]
+
+[ext_resource type="Script" path="res://scripts/objective_definition.gd" id="objective"]
+[ext_resource type="Script" path="res://scripts/objective_state.gd" id="objective_state"]
+[ext_resource type="PackedScene" path="res://scenes/discovery_notifications.tscn" id="notice"]
+[ext_resource type="Script" path="res://scripts/discovery_event.gd" id="discovery_event"]
+[ext_resource type="Script" path="res://scripts/tutorial_step.gd" id="tutorial_step"]
+[ext_resource type="Script" path="res://scripts/contextual_tutorial.gd" id="tutorial"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/seal.png" id="icon_seal"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/secret.png" id="icon_secret"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/gate_arch.png" id="icon_escape"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/bell.png" id="lesson_bell"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/hide_open.png" id="lesson_curtain"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/ladder.png" id="lesson_ladder"]
+[ext_resource type="Texture2D" path="res://assets/characters/assassin/satchel/front.svg" id="lesson_pouch"]
+[ext_resource type="Texture2D" path="res://assets/ui/tutorial_steps.svg" id="lesson_step"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_gaol/ledge.png" id="lesson_span"]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_results.tscn" id="results"]
+[ext_resource type="Resource" path="res://data/chapters/hollow_gaol.tres" id="chapter"]
+
+[ext_resource type="PackedScene" path="res://scenes/hidden_raccoon.tscn" id="pet"]
+[ext_resource type="Texture2D" path="res://assets/ui/raccoon_peek.svg" id="pet_icon"]
+
+[ext_resource type="Script" path="res://scripts/enemy_contact.gd" id="enemy_contact"]
+
+[sub_resource type="Resource" id="gaoler_contact"]
+script = ExtResource("enemy_contact")
+enemy_id = &"gaoler"
+dialogue = ExtResource("7_gaoler_dialogue")
+
+[sub_resource type="Resource" id="objective_raccoon"]
+script = ExtResource("objective")
+id = &"raccoon"
+optional = true
+
+[sub_resource type="Resource" id="discovery_raccoon"]
+script = ExtResource("discovery_event")
+id = &"raccoon"
+icon = ExtResource("pet_icon")
+title = "Raccoon Spotted!"
+message = "Gone in a whisk."
+priority = 1
+treasure = true
+duration = 3.0
+
+[sub_resource type="Resource" id="step_raccoon"]
+script = ExtResource("tutorial_step")
+id = &"raccoon"
+prompt = "A raccoon hides in every chapter. Tap it if you spot it."
+illustration = ExtResource("pet_icon")
+
+[sub_resource type="Resource" id="objective_seal"]
+script = ExtResource("objective")
+id = &"seal"
+
+[sub_resource type="Resource" id="objective_secret"]
+script = ExtResource("objective")
+id = &"secret"
+optional = true
+
+[sub_resource type="Resource" id="objective_escape"]
+script = ExtResource("objective")
+id = &"escape"
+
+[sub_resource type="Resource" id="objective_gate_open"]
+script = ExtResource("objective")
+id = &"gate_open"
+
+[sub_resource type="Resource" id="discovery_seal"]
+script = ExtResource("discovery_event")
+id = &"seal"
+icon = ExtResource("icon_seal")
+title = "Bone Seal Found"
+message = "A curious key, carved from bone."
+priority = 2
+treasure = true
+duration = 3.0
+
+[sub_resource type="Resource" id="discovery_secret"]
+script = ExtResource("discovery_event")
+id = &"secret"
+icon = ExtResource("icon_secret")
+title = "Hidden Portrait Found"
+message = "Someone once kept this close."
+priority = 1
+treasure = true
+duration = 3.0
+
+[sub_resource type="Resource" id="discovery_gate_open"]
+script = ExtResource("discovery_event")
+id = &"gate_open"
+icon = ExtResource("icon_escape")
+title = ""
+message = "The way is open. Time to slip away."
+priority = 3
+motion = 1
+
+[sub_resource type="Resource" id="step_walk"]
+script = ExtResource("tutorial_step")
+id = &"walk"
+prompt = "Tap the stone path to walk."
+illustration = ExtResource("lesson_step")
+
+[sub_resource type="Resource" id="step_interact"]
+script = ExtResource("tutorial_step")
+id = &"interact"
+prompt = "Tap a prop to walk over and try it."
+illustration = ExtResource("lesson_bell")
+
+[sub_resource type="Resource" id="step_guard"]
+script = ExtResource("tutorial_step")
+id = &"guard"
+prompt = "Watch where the gaoler looks. The bell can draw him away."
+illustration = ExtResource("lesson_bell")
+
+[sub_resource type="Resource" id="step_hide"]
+script = ExtResource("tutorial_step")
+id = &"hide"
+prompt = "Tap the curtained alcove to slip out of sight."
+illustration = ExtResource("lesson_curtain")
+
+[sub_resource type="Resource" id="step_traverse"]
+script = ExtResource("tutorial_step")
+id = &"traverse"
+prompt = "Tap the ladder to climb to the gallery."
+illustration = ExtResource("lesson_ladder")
+
+[sub_resource type="Resource" id="step_collect"]
+script = ExtResource("tutorial_step")
+id = &"collect"
+prompt = "Tap an object to pick it up and pocket it."
+illustration = ExtResource("lesson_pouch")
+
+[sub_resource type="Resource" id="step_span"]
+script = ExtResource("tutorial_step")
+id = &"span"
+prompt = "Tap the far gallery to swing across the broken span."
+illustration = ExtResource("lesson_span")
+
+[sub_resource type="Resource" id="step_escape"]
+script = ExtResource("tutorial_step")
+id = &"escape"
+prompt = "Down the chain, then through the open gate. Quietly now."
+illustration = ExtResource("icon_escape")
+
+[sub_resource type="Resource" id="portrait_prompt"]
+script = ExtResource("prompt_spec")
+target_id = &"secret"
+trigger = 2
+
+[sub_resource type="Resource" id="seal_prompt"]
+script = ExtResource("prompt_spec")
+target_id = &"seal"
+radius = 70.0
+priority = 2
+
+[node name="TheHollowGaol" type="Node2D"]
+script = ExtResource("1_main")
+guard_contact = SubResource("gaoler_contact")
+
+[node name="WorldArt" parent="." instance=ExtResource("5_art")]
+
+[node name="HiddenRaccoon" parent="." instance=ExtResource("pet")]
+position = Vector2(658, 303)
+
+[node name="GaolerVisual" parent="." instance=ExtResource("2_visual")]
+sprite_frames = ExtResource("4_gaoler")
+walking_stride = 64.0
+
+[node name="VisionCone" type="Node2D" parent="GaolerVisual"]
+z_index = -1
+script = ExtResource("8_vision")
+
+[node name="AssassinVisual" parent="." instance=ExtResource("2_visual")]
+sprite_frames = ExtResource("3_assassin")
+
+[node name="ItemHandling" parent="AssassinVisual" instance=ExtResource("9_item_handling")]
+profile = ExtResource("10_seal_handling")
+
+[node name="Collectibles" type="Node" parent="."]
+script = ExtResource("11_collectibles")
+definitions = Array[ExtResource("12_item")]([ExtResource("13_seal"), ExtResource("14_portrait")])
+handling_path = NodePath("../AssassinVisual/ItemHandling")
+area_root_path = NodePath("..")
+
+[node name="Overlay" type="Node2D" parent="."]
+z_index = 2
+
+[node name="DefeatDialogue" parent="." instance=ExtResource("6_dialogue_panel")]
+
+[node name="Objectives" type="Node" parent="."]
+script = ExtResource("objective_state")
+definitions = Array[ExtResource("objective")]([SubResource("objective_seal"), SubResource("objective_secret"), SubResource("objective_escape"), SubResource("objective_gate_open"), SubResource("objective_raccoon")])
+
+[node name="DiscoveryNotifications" parent="." instance=ExtResource("notice")]
+events = Array[ExtResource("discovery_event")]([SubResource("discovery_seal"), SubResource("discovery_secret"), SubResource("discovery_gate_open"), SubResource("discovery_raccoon")])
+
+[node name="Tutorial" type="Node2D" parent="."]
+z_index = 4
+script = ExtResource("tutorial")
+steps = Array[ExtResource("tutorial_step")]([SubResource("step_walk"), SubResource("step_interact"), SubResource("step_guard"), SubResource("step_hide"), SubResource("step_traverse"), SubResource("step_collect"), SubResource("step_span"), SubResource("step_escape"), SubResource("step_raccoon")])
+
+[node name="ChapterResults" parent="." instance=ExtResource("results")]
+chapter = ExtResource("chapter")
+chapters_path = "res://scenes/chapter_selection.tscn"
+
+[node name="InteractionIndicator" parent="." instance=ExtResource("prompt_ui")]
+profiles = Array[ExtResource("prompt_spec")]([SubResource("portrait_prompt"), SubResource("seal_prompt")])
+
+[connection signal="query" from="InteractionIndicator" to="." method="offer_interactions"]

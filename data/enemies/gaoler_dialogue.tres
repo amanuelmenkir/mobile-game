@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_dialogue.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+enemy_id = &"gaoler"
+display_name = "Gaoler"
+capture_dialogue = PackedStringArray("Halt, sneaky-boots! I saw that hat move!", "Well, well. The shadows have grown legs!", "Back to your cell, you slippery little turnip!", "I've caught rats bigger than you. Smarter ones, too!")
