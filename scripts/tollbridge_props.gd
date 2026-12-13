@@ -58,6 +58,38 @@ func _ready() -> void:
     for id in Layout.OBJECTS:
         textures[id] = PURSE if id == "purse" else load(FOLDER+id+".svg")
 
+var barrel_roll := 0.0
+var board_turn := 0.0
+
+func advance_covers(dt: float, flags: Dictionary) -> void:
+    barrel_roll = move_toward(barrel_roll,float(flags.has("barrel_open")),dt / 0.48)
+    board_turn = move_toward(board_turn,float(flags.has("board_open")),dt / 0.36)
+
+func draw_workshop(flags: Dictionary) -> void:
+    # The spare stays on its peg until hand contact, in either inspection order.
+    var peg: Vector2 = Layout.OBJECTS.pin
+    draw_line(peg-Vector2(0,14),peg+Vector2(0,21),Color("644e38"),7,true)
+    if not flags.has("pin") and level.held != "pin":
+        draw_texture_rect(textures.pin,Rect2(peg-Vector2(22,22),Vector2(44,44)),false)
+    draw_circle(peg,2.6,Color("493c32"))
+    var roll := smoothstep(0,1,barrel_roll)
+    var barrel: Vector2 = Layout.OBJECTS.barrel + Vector2(59*roll,5*roll-4*sin(PI*roll))
+    draw_set_transform(barrel,PI/2*roll)
+    draw_texture_rect(textures.barrel,Rect2(-35,-35,70,70),false)
+    draw_set_transform(Vector2.ZERO)
+
+    var hatch: Vector2 = Layout.OBJECTS.board
+    draw_rect(Rect2(hatch-Vector2(21,13),Vector2(42,27)),Color("473828"))
+    if not flags.has("cache") and level.held != "cache":
+        draw_texture_rect(textures.cache,Rect2(hatch-Vector2(22,22),Vector2(44,44)),false)
+    var hinge := hatch+Vector2(22,-10)
+    draw_set_transform(hinge,1.38*smoothstep(0,1,board_turn))
+    draw_rect(Rect2(-46,-5,49,31),Color("73553e"))
+    draw_texture_rect(textures.board,Rect2(-55,-23,67,67),false)
+    draw_polyline(PackedVector2Array([Vector2(-32,10),Vector2(-27,5),Vector2(-22,10),Vector2(-16,4)]),Color("e2c895"),2)
+    draw_circle(Vector2.ZERO,2.5,Color("3e3933"))
+    draw_set_transform(Vector2.ZERO)
+
 func _draw() -> void:
     var flags: Dictionary = level.progress
     var elapsed: float = level.clock
@@ -86,7 +118,13 @@ func _draw() -> void:
     for x in range(13,120,18):
         draw_line(Vector2(x,-4),Vector2(x+1,6),Color("b8a180"),2)
     draw_set_transform(Vector2.ZERO)
+    draw_workshop(flags)
+    # The rack stays behind when the purse comes off its hook.
+    var hook: Vector2 = Layout.OBJECTS.purse - Vector2(0,16)
+    draw_line(hook-Vector2(0,15),hook,Color("544739"),3,true)
+    draw_arc(hook,5,0,PI,10,Color("463e32"),3,true)
     for id in Layout.OBJECTS:
+        if id in ["barrel","pin","board","cache"]: continue
         if not Layout.available(id,flags) or level.held == id or id == "net":
             continue
         var at: Vector2 = Layout.OBJECTS[id]
@@ -94,19 +132,15 @@ func _draw() -> void:
         var angle := 0.0
         if id in Layout.TREASURES or id in ["pin","purse"]:
             size = Vector2(45,45)
-        match id:
-            "barrel":
-                if flags.has("barrel_open"): angle = -0.75
-            "board":
-                if flags.has("board_open"): angle = -0.62
-            "drum":
-                angle = level.knock*4
+        if id == "drum":
+            angle = level.knock*4
         draw_set_transform(at,angle)
         draw_texture_rect(textures[id],Rect2(-size/2,size),false)
         if id == "drum":
-            draw_circle(Vector2.ZERO,7,Color("c69c61") if flags.has("repaired") else Color("322d2a"))
-        if id == "board":
-            draw_polyline(PackedVector2Array([Vector2(-10,0),Vector2(-5,-5),Vector2(0,0),Vector2(6,-6)]),Color("e2c895"),2)
+            if flags.has("repaired"):
+                draw_texture_rect(textures.pin,Rect2(-22,-22,44,44),false)
+            else:
+                draw_circle(Vector2.ZERO,7,Color("322d2a"))
     draw_set_transform(Vector2.ZERO)
     var guard = level.guard
     var striding: bool = absf(level.guard_speed)>1

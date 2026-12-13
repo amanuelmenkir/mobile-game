@@ -11,6 +11,6 @@ chapter_id = "hollow_gaol"
 title = "The Hollow Gaol"
 next_chapter_id = "tollbridge"
 panels = Array[Dictionary]([{"panel_id": "gaol_1", "illustration": ExtResource("art0"), "caption": "Some doors are easier to open from the outside."},
-{"panel_id": "gaol_2", "illustration": ExtResource("art1"), "caption": "But this little trinket was worth more than a quiet escape."},
-{"panel_id": "gaol_3", "illustration": ExtResource("art2"), "caption": "Three pieces. One map. And a treasure no one had ever found."},
+{"panel_id": "gaol_2", "illustration": ExtResource("art1"), "caption": "On the back of the seal, a bridge beneath the peaks."},
+{"panel_id": "gaol_3", "illustration": ExtResource("art2"), "caption": "The same bridge as in the tale of the three torn map pieces."},
 {"panel_id": "gaol_4", "illustration": ExtResource("art3"), "caption": "First, however, someone wanted payment."}])

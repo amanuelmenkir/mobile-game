@@ -16,7 +16,7 @@ const ICONS = {
     "raccoon":preload("res://assets/ui/raccoon_peek.svg")
 }
 const SPOTS = {"rope":Vector2(425,478),"compass":Vector2(842,487),
-    "brooch":Vector2(497,501),"exit":Vector2(1073,480)}
+    "brooch":Vector2(523,513),"exit":Vector2(1073,480)}
 const HUB := Vector2(666,165)
 const COVER: Array[Rect2] = [Rect2(0,521,1152,127)]
 const SAIL_SPEED := 0.56
@@ -81,6 +81,9 @@ func tap(point: Vector2) -> void:
     if caught > 0 or handling.recipe: return
     point = $InteractionIndicator.resolve_tap(point)
     if $Raccoon.try_tap(to_global(point)): return
+    if not progress.has("spill") and fall == 0 and point.distance_to(brooch_position()) <= 22:
+        tell("A wheat pin holds the flour sack shut.")
+        return
     for id in SPOTS:
         if progress.has(id) or id == "brooch" and not progress.has("spill"): continue
         var hotspot: Vector2 = SPOTS[id]
@@ -112,7 +115,7 @@ func arrive() -> void:
             facing = 1
         "exit":
             if progress.has("compass"): finish()
-            else: tell("The map still needs its needle.")
+            else: tell("A brass compass hangs from the sling by the door.")
 
 func contact(id: StringName, cue: StringName) -> void:
     match cue:
@@ -123,7 +126,7 @@ func contact(id: StringName, cue: StringName) -> void:
         &"inventory_committed":
             progress[id] = true
             $Assassin/Handling.stow()
-            tell("The needle pulls east." if id == &"compass" else "A wheat-sheaf pin, dusted with flour.")
+            tell("The needle pulls east." if id == &"compass" else "The sack’s wheat pin, dusted with flour.")
 
 func finish() -> void:
     done = true
@@ -207,6 +210,19 @@ func sling_height() -> float:
     if fall > 0: return lerpf(419,491,smoothstep(0,FALL,FALL-fall))
     return 419.0
 
+func sack_drop() -> float:
+    if fall > 0:
+        return pow(1-fall/FALL,2)
+    return smoothstep(0,0.8,away)
+
+func brooch_position() -> Vector2:
+    if progress.has("spill"):
+        return SPOTS.brooch
+    var fastening := Vector2(495,369+113*sack_drop())
+    # On the first drop the pin slips out of the neck and falls beside the sack.
+    var slip := smoothstep(0.0,0.23,0.23-fall) if fall > 0 else 0.0
+    return fastening.lerp(SPOTS.brooch,slip) - Vector2(0,9*sin(PI*slip))
+
 func _draw() -> void:
     var oak := Color("665244")
     var flax := Color("c8b68f")
@@ -223,11 +239,7 @@ func _draw() -> void:
     draw_line(Vector2(424,345),SPOTS.rope-Vector2(0,8),flax,2,true)
     draw_arc(SPOTS.rope,8,0,TAU,24,Color("574535"),4,true)
     draw_arc(SPOTS.rope,8,PI,TAU,16,flax,2,true)
-    var drop := 0.0
-    if fall > 0:
-        drop = pow(1-fall/FALL,2)
-    elif away > 0:
-        drop = smoothstep(0,0.8,away)
+    var drop := sack_drop()
     var sack_base := Vector2(491,lerpf(412,521,drop))
     var sack_size := Vector2(48+4*drop,57-5*drop)
     if progress.has("spill"):
@@ -240,8 +252,8 @@ func _draw() -> void:
     draw_line(Vector2(491,345),knot,Color("614d38"),3,true)
     draw_line(Vector2(491,345),knot,flax,1,true)
     draw_texture_rect(SACK,Rect2(sack_base-Vector2(sack_size.x/2,sack_size.y),sack_size),false)
-    if progress.has("spill") and not progress.has("brooch") and held != &"brooch":
-        draw_texture_rect(ICONS.brooch,Rect2(499,496,22,23),false)
+    if not progress.has("brooch") and held != &"brooch":
+        draw_texture_rect(ICONS.brooch,Rect2(brooch_position()-Vector2(11,11),Vector2(22,22)),false)
     var desk_y := sling_height()
     draw_line(Vector2(840,340),Vector2(840,desk_y-8),flax,2,true)
     draw_line(Vector2(818,desk_y+12),Vector2(865,desk_y+12),oak,7,true)

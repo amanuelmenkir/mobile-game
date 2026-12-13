@@ -43,7 +43,10 @@ func play(optional: bool) -> void:
     mill = current_scene
     mill.set_process(false)
     mill.results.save_path = SAVE
+    check(mill.brooch_position().y < 400,"wheat pin starts on the suspended sack")
     await capture("yard")
+    touch(mill.brooch_position())
+    check(mill.get_node("Cue").text.contains("wheat pin") and not mill.progress.has("brooch") and mill.action == "", "inspect the fastening without taking it")
     if optional:
         touch(Vector2(299,500))
         mill.get_node("Raccoon").motion.custom_step(0.8)
@@ -60,6 +63,7 @@ func play(optional: bool) -> void:
         tick()
         if mill.away > 0: break
     check(mill.progress.has("spill") and not mill.get_node("VisionCone").visible,"falling sack lowers sling and draws lookout inside")
+    check(mill.brooch_position() == mill.SPOTS.brooch,"the dislodged pin lands at its pickup point")
     if optional:
         await capture("spill")
         visit(mill.SPOTS.brooch)
@@ -71,6 +75,7 @@ func play(optional: bool) -> void:
             tick()
             if mill.away > 0: break
         check(mill.away > 0,"hoist can be used again after a missed window")
+        check(mill.progress.has("brooch"),"reusing the hoist preserves the collected pin")
     visit(mill.SPOTS.compass)
     check(mill.progress.has("compass"),"compass is stowed during distraction")
     visit(mill.SPOTS.exit)

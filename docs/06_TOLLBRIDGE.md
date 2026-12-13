@@ -5,7 +5,7 @@ Open scenes/tollbridge.tscn and press F6 to play directly. F5 opens Chapters. Ta
 ## The theft
 
 1. Inspect the winch beneath the western arches. Its empty socket identifies the spare fitting the thief needs.
-2. Return up the west ladder to the cooper’s barrel. Roll it aside and pick up the brass cog.
+2. Return up the west ladder to the cooper’s barrel. Roll it aside and take the cog from its peg. The barrel can also be moved first. In that case inspect the exposed cog, then check the winch to identify its use.
 3. Take the cog back to the winch. Tap once to fit it and again when ready to drop the weight. The blow loosens the purse hook and draws the keeper west.
 4. Follow the service walk east and climb its second ladder. The keeper walks to the noise, waits, and returns. Tap the packing case to hide and a destination to emerge. The winch can sound again if the opportunity passes.
 5. Take the toll purse from the booth. It holds the first map fragment and a landing key. Walk east to the brass lock, lower the gangplank and cross to the sign.
@@ -14,7 +14,7 @@ On capture, the thief returns to a safe checkpoint with committed repairs and fi
 
 ## Optional stars
 
-- **The collection.** Find the livery button on the deck, the chipped cup beside the rolled barrel, the bird whistle at the end of the lower walk, and the old coin beyond the gangplank. All four make one star.
+- **The collection.** Find the livery button on the deck, the chipped cup on the cooper’s counter, the bird whistle at the end of the lower walk, and the old coin beyond the gangplank. All four make one star.
 - **The rescue.** Inspect the raccoon in the net below the arches. Follow its line west, release the cleat, and revisit the animal.
 - **The stash.** Read the wave marks at the left bank. Open the matching board beneath the bridge and take the ferryman’s bell.
 

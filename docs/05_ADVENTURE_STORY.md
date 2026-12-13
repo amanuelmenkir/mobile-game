@@ -111,9 +111,9 @@ Purpose: Celebrate the escape with gentle humor.
 
 **Panel 2 — The Curious Seal**
 
-Visual: Sitting under a crooked tree, the thief examines the bone seal recovered from the gaol. A small carved image of a bridge and three broken map segments is visible.
+Visual: Sitting under a crooked tree, the thief examines the bone seal recovered from the gaol. A bridge and mountain peaks are carved into the seal. The roadside sign recalls the old tale.
 
-Caption: "But this little trinket was worth more than a quiet escape."
+Caption: "On the back of the seal, a bridge beneath the peaks."
 
 Purpose: Connect the established tutorial collectible to the map mystery.
 
@@ -121,7 +121,7 @@ Purpose: Connect the established tutorial collectible to the map mystery.
 
 Visual: The thief consults an old roadside sign. Beyond it, a river winds toward a narrow bridge. Something enormous sits across the path.
 
-Caption: "Three pieces. One map. And a treasure no one had ever found."
+Caption: "The same bridge as in the tale of the three torn map pieces."
 
 Purpose: Establish the overarching objective.
 

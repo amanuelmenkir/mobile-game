@@ -45,6 +45,21 @@ Casual/adventure players, approximately 5–12 minutes per handcrafted level. Si
 - Mouse clicks supported for Windows iteration. Touch input is accepted directly on devices.
 - Landscape only in prototype; revisit portrait after usability tests.
 
+## Collectible discovery and story continuity
+
+Every required item, optional curiosity, rescue and story reward needs a physical origin and a reason to be there. Give each a visible starting place, a plausible container or a character who carries it. Establish the clue before the thief acts on it. Inspecting a distant object can explain a use or unlock a decision. It must never make an unrelated pickup appear elsewhere.
+
+Show the cause of each reveal. Move the cover, open the container, drop the fastening or show the handoff. A quick second tap may queue an action while a cover moves. Wait until the object is exposed before showing a pickup prompt or starting the reach. Keep the object in place until hand contact, then follow it into the satchel or its destination. Match artwork, hit area, prompt, narration, inventory and results. Award rescues on reaching safety. Preserve committed finds on capture and restore their original locations on replay.
+
+### Current chapter inventory
+
+- **Hollow Gaol.** The prisoner’s portrait hangs on the cell wall. The bone seal rests in the gallery niche, fits the winch and carries the bridge carving seen after escape. The raccoon shelters on the gallery.
+- **Troll’s Tollbridge.** The cooper keeps a cup on the counter and a spare cog behind the barrel. The empty socket explains the cog in either discovery order. A loose livery button, a bird whistle on the service walk and a lost toll penny complete the curios. The wave cuts identify the bell compartment. The cleat lifts the rescue net. The keeper’s purse contains the landing key and first map fragment.
+- **Goblin Camp.** Honey from the table baits the saucer. The bees draw the cook away from the second map fragment already on the table. Parting the abandoned nest exposes a willow whistle. The raccoon retreats into the brush.
+- **Bandit’s Windmill.** The wheat brooch fastens the flour sack until the drop dislodges it. The same mechanism lowers the visible compass sling. The needle and the two scraps guide the next journey. The raccoon escapes through the fence.
+
+For each new chapter, add its sources and clues to this inventory. Exercise early inspection, reveal, pickup, repeated triggers, capture and replay in the level. Check both discovery orders where possible and verify that optional omissions keep the next comic coherent.
+
 ## Systems architecture
 - `dungeon_level.gd`: orchestration, input hotspots, object state, rendering and UI of *this first demonstration level*. **Split this script before shipping** as scope grows.
 - `character.gd`: movable character state and traversal transitions.

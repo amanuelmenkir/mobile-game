@@ -61,7 +61,13 @@ func discover(id: String) -> void:
     if stamp != "":
         tell("★  "+{"collection":"The bridge curios, together again.","rescue":"One wet raccoon, safely ashore.","stash":"The ferryman’s silver bell."}[stamp])
     else:
-        tell("Bridge curios   %d / 4" % optional.count("collection"))
+        var descriptions := {
+            "button":"A coat button with a thread still caught in it.",
+            "cup":"The cooper’s cup, chipped at the rim.",
+            "whistle":"A bird call carved for the riverbank.",
+            "coin":"An old toll penny lodged in the path."
+        }
+        tell("%s   %d / 4" % [descriptions[id],optional.count("collection")])
     remember()
 
 func remember() -> void:
@@ -107,7 +113,7 @@ func tap(point: Vector2) -> void:
         if int(id in Layout.BELOW) != track:
             tell("Those timbers are on the other level.")
             return
-        go(NET_APPROACH_X if id == "net" else Layout.OBJECTS[id].x- (27 if pickup(id) else 12),id)
+        go(NET_APPROACH_X if id == "net" else approach_x(id),id)
         return
     if track == 0 and Layout.RANGES[1].x <= point.x and point.x <= Layout.RANGES[1].y and absf(point.y-Layout.PASSAGE)<32:
         lower_destination = point.x
@@ -115,6 +121,11 @@ func tap(point: Vector2) -> void:
         return
     if absf(point.y-feet.y) < 64:
         go(point.x,"")
+
+func approach_x(id: String) -> float:
+    if id in ["barrel","board"]:
+        return Layout.OBJECTS[id].x - 38
+    return Layout.OBJECTS[id].x - (27 if pickup(id) else 12)
 
 func pickup(id: String) -> bool:
     return id in Layout.TREASURES or id in ["pin","purse"]
@@ -132,6 +143,9 @@ func interact() -> void:
     if id == "purse" and not progress.has("jarred"):
         tell("The purse hook is wedged in the toll rack.")
         return
+    if id == "pin" and not progress.has("socket"):
+        tell("A spare brass cog. What does it turn?")
+        return
     if pickup(id):
         var item := Item.new()
         item.id = id
@@ -147,7 +161,10 @@ func interact() -> void:
             ladder.begin(-1 if track == 0 else 1)
         "barrel":
             progress.barrel_open = true
-            tell("Spare fittings tumble out with a chipped cup.")
+            if progress.has("socket"):
+                tell("Behind the barrel, a cog with the very same teeth.")
+            else:
+                tell("A spare cog hangs behind the barrel. Where does it fit?")
         "clue":
             progress.mark = true
             tell("Three wave cuts. The ferryman marked his own timber.")
@@ -165,7 +182,10 @@ func interact() -> void:
                 Mechanism.Outcome.REPAIRED:
                     tell("The brass cog seats neatly. The drum can turn again.")
                 Mechanism.Outcome.MISSING_PART:
-                    tell("An empty toothed socket. The cooper keeps spare fittings.")
+                    if progress.has("barrel_open"):
+                        tell("Those teeth match the cog on the cooper’s peg.")
+                    else:
+                        tell("A cog is missing. The cooper keeps spares by the barrels.")
         "net":
             facing = -1
             actor.present_rest(feet,facing,0.0)
@@ -261,6 +281,7 @@ func _process(dt: float) -> void:
     plank = move_toward(plank,float(progress.has("opened")),dt*1.6)
     props.net_lift = move_toward(props.net_lift,1.0 if progress.has("untied") else 0.0,dt*2.8)
     $Raccoon.present_snare(props.net_lift > 0.45,clock)
+    props.advance_covers(dt,progress)
     props.queue_redraw()
     if caught > 0:
         recover(dt)
@@ -300,7 +321,7 @@ func _process(dt: float) -> void:
         var displacement := feet.x - previous
         facing = 1 if displacement > 0 else -1
         actor.present_gait(feet,&"walk",facing,displacement)
-    elif action != "":
+    elif action != "" and reveal_ready(action):
         interact()
     elif not concealed:
         actor.present_rest(feet,facing,dt)
@@ -308,6 +329,14 @@ func _process(dt: float) -> void:
 
 const BRIDGE_ACTIONS = {"barrel":"inspect","clue":"inspect","board":"inspect","net":"inspect",
     "cleat":"operate","drum":"operate","cover":"hide","lock":"operate","exit":"exit"}
+
+# A second tap may queue a reach while the covering prop is still moving.
+func reveal_ready(id: String) -> bool:
+    match id:
+        "pin": return props.barrel_roll >= 1.0
+        "cache": return props.board_turn >= 1.0
+        "net": return not progress.has("untied") or props.net_lift >= 1.0
+    return true
 
 func offer_interactions() -> void:
     if done or caught > 0 or ladder or handling.recipe or action == "leave": return
@@ -319,14 +348,14 @@ func offer_interactions() -> void:
         pin.offer("ladder_%d" % x,"down" if track == 0 else "up",base,base-Vector2(0,12))
     for id in Layout.OBJECTS:
         if int(id in Layout.BELOW) != track or not Layout.available(id,progress): continue
+        if not reveal_ready(id): continue
         var spot: Vector2 = Layout.OBJECTS[id]
         if spot.x >= 2180 and not progress.has("opened"): continue
         var kind: StringName = BRIDGE_ACTIONS.get(id,"pickup")
         match id:
-            "barrel":
-                if progress.has("barrel_open"): continue
+            "pin":
+                if not progress.has("socket"): kind = &"inspect"
             "board":
-                if progress.has("board_open"): continue
                 if progress.has("mark"): kind = &"operate"
             "clue":
                 if progress.has("mark"): continue
@@ -344,4 +373,4 @@ func offer_interactions() -> void:
                 if not progress.has("purse"): kind = &"inspect"
             "purse":
                 if not progress.has("jarred"): kind = &"inspect"
-        pin.offer(id,kind,Vector2(spot.x-(27 if pickup(id) else 12),feet.y),spot)
+        pin.offer(id,kind,Vector2(approach_x(id),feet.y),spot)

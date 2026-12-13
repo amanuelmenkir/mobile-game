@@ -8,12 +8,13 @@ const Event = preload("res://scripts/discovery_event.gd")
 const Item = preload("res://scripts/collectible_definition.gd")
 const Sequences = preload("res://scripts/collectible_sequences.gd")
 var cook := preload("res://scripts/camp_cook_visual.gd").new()
+const NEST_WEAVE = preload("res://assets/goblin_camp/nest_weave.svg")
 const HIVE = preload("res://assets/goblin_camp/hive.svg")
 const EXIT = preload("res://assets/tollbridge/exit.svg")
 const ICONS = {
     "honey":preload("res://assets/goblin_camp/honey.svg"),
     "fragment":preload("res://assets/story/fragment.svg"),
-    "whistle":preload("res://assets/tollbridge/whistle.svg"),
+    "whistle":preload("res://assets/goblin_camp/willow_whistle.svg"),
     "raccoon":preload("res://assets/ui/raccoon_peek.svg")
 }
 const SPOTS = {"honey":Vector2(151,497),"dish":Vector2(433,499),"hive":Vector2(490,266),
@@ -39,6 +40,7 @@ var up := false
 var action := ""
 var held := ""
 var progress := {}
+var nest_open := 0.0
 var caught := 0.0
 var elapsed := 0.0
 var bees := 0.0
@@ -144,10 +146,10 @@ func arrive() -> void:
             else: tell("The bees circle once, then settle back in.")
         "nest":
             progress.opened = true
-            tell("Something carved is tucked into the abandoned nest.")
+            tell("A sliver of carved willow peeks through the twigs.")
         "fragment","honey","whistle":
             if id == "fragment" and not progress.has("flushed"):
-                tell("The cook keeps one hand on the map case.")
+                tell("The cook guards a torn map on the table.")
                 return
             var item := Item.new()
             item.id = id
@@ -158,7 +160,7 @@ func arrive() -> void:
             if progress.has("fragment"):
                 target = 1100
                 action = "leave"
-            else: tell("The second scrap is still in camp.")
+            else: tell("A torn scrap lies on the cook’s table.")
         "leave":
             done = true
             $Cue.hide()
@@ -187,6 +189,7 @@ func contact(id: StringName, cue: StringName) -> void:
 func _process(dt: float) -> void:
     if done: return
     elapsed += dt
+    nest_open = move_toward(nest_open,float(progress.has("opened")),dt*3.5)
     cue_time -= dt
     bees = maxf(0,bees-dt)
     if cue_time <= 0: $Cue.hide()
@@ -226,7 +229,7 @@ func _process(dt: float) -> void:
         var dx := feet.x-before
         facing = 1 if dx > 0 else -1
         actor.present_gait(feet,&"walk",facing,dx)
-    elif action != "": arrive()
+    elif action != "" and (action != "whistle" or nest_open >= 1.0): arrive()
     else: actor.present_rest(feet,facing,dt)
 
     if not done and guard.update(dt, feet, false, true, sight_blockers, previous_x):
@@ -257,8 +260,15 @@ func _draw() -> void:
     draw_line(Vector2(490,291),Vector2(490,306),bark,4)
     draw_texture_rect(HIVE,Rect2(465,242,50,54),false)
     draw_line(Vector2(335,297),Vector2(388,297),bark,9,true)
-    for i in 8:
-        draw_line(Vector2(337+i*6,299),Vector2(349+i*5,284+i%3*3),straw,3,true)
+    # The whistle is already in the nest. Inspection moves only its cover.
+    if not progress.has("whistle") and held != &"whistle":
+        draw_texture_rect(ICONS.whistle,Rect2(347,264,34,34),false)
+    var spread := smoothstep(0,1,nest_open)
+    for side in [-1,1]:
+        var rim: Vector2 = SPOTS.nest + Vector2(side*(2+15*spread),-8+6*spread)
+        draw_set_transform(rim,side*spread*0.16,Vector2(side,1))
+        draw_texture(NEST_WEAVE,Vector2(-4,-2))
+    draw_set_transform(Vector2.ZERO)
     draw_set_transform(Vector2(433,510),0,Vector2(1,0.32))
     draw_circle(Vector2.ZERO,28,bark)
     draw_circle(Vector2(0,-5),22,Color("d8ac59") if progress.has("bait") else straw)
@@ -267,8 +277,8 @@ func _draw() -> void:
         draw_line(Vector2(x-19,509),Vector2(x+27,509),bark,5)
         draw_line(Vector2(x-14,509),Vector2(x-16,521),bark,4)
         draw_line(Vector2(x+23,509),Vector2(x+24,521),bark,4)
-    for id in ["honey","whistle","fragment"]:
-        if progress.has(id) or held == id or id == "whistle" and not progress.has("opened"): continue
+    for id in ["honey","fragment"]:
+        if progress.has(id) or held == id: continue
         draw_texture_rect(ICONS[id],Rect2(SPOTS[id]-Vector2(17,17),Vector2(34,34)),false)
     draw_texture_rect(EXIT,Rect2(1040,448,80,80),false)
     draw_rect(SUPPLY_CRATE, Color("76604a"))
@@ -302,7 +312,7 @@ func offer_interactions() -> void:
                 if progress.has("opened"): continue
                 kind = &"inspect"
             "whistle":
-                if not progress.has("opened"): continue
+                if nest_open < 1.0: continue
             "hive": kind = &"operate" if progress.has("bait") and guard.state not in [guard.ALERT,guard.CHASE,guard.CAPTURE] else &"inspect"
             "dish":
                 if progress.has("bait"): continue
